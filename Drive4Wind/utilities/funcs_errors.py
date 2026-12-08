@@ -5,10 +5,17 @@
 
 import numpy as np
 
+def error( yPred, yTrue ):
+    return ( (yPred-yTrue) / yTrue )
+
+def absError( yPred, yTrue ):
+    "Absolute Error"
+    return np.abs( error(yPred, yTrue) )
+
 def mapError( yPred, yTrue ):
     "Mean Absolute Percentage Error"
     N = len(yTrue)
-    return np.sum( np.abs( (yPred-yTrue) / yTrue )*1e2 )/N
+    return np.sum( absError(yPred, yTrue)*1e2 )/N
 
 def rmsError( yPred, yTrue ):
     "Root Mean Square Error"
@@ -18,4 +25,4 @@ def rmsError( yPred, yTrue ):
 def relError( yPred, yTrue ):
     "Relative Percentage Error: preserves the sign of the error"
     N = len(yTrue)
-    return np.sum( ( (yPred-yTrue) / yTrue )*1e2 )/N
+    return np.sum( error(yPred,yTrue)*1e2 )/N
