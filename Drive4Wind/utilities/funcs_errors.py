@@ -26,3 +26,29 @@ def relError( yPred, yTrue ):
     "Relative Percentage Error: preserves the sign of the error"
     N = len(yTrue)
     return np.sum( error(yPred,yTrue)*1e2 )/N
+
+def absError_thresholded(yPred, yTrue, threshold=1e-3):
+    """
+    TODO
+    Pointwise absolute relative error.
+    Values with reference magnitude below threshold
+    times the maximum reference magnitude are excluded.
+    """
+    yPred = np.asarray(yPred, dtype=float)
+    yTrue = np.asarray(yTrue, dtype=float)
+
+    eps = threshold * np.max(np.abs(yTrue))
+
+    err = np.full_like(yTrue, np.nan)
+
+    mask = (
+        np.isfinite(yPred)
+        & np.isfinite(yTrue)
+        & (np.abs(yTrue) > eps)
+    )
+
+    err[mask] = np.abs(
+        (yPred[mask] - yTrue[mask]) / yTrue[mask]
+    )
+
+    return err
